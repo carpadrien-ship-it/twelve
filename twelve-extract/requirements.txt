@@ -1,0 +1,12 @@
+# core (required)
+pydantic>=2.0
+
+# production LLM backend (optional — MockClient needs nothing)
+anthropic>=0.39.0
+
+# optional: real PDF/OCR ingestion in your backend (not needed for the pipeline core)
+# pymupdf>=1.24        # fast PDF text + rendering
+# pdfplumber>=0.11     # table-aware extraction
+
+# optional: run the test suite with pytest
+# pytest>=8.0

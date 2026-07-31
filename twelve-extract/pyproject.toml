@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "twelve-extract"
+version = "1.0.0"
+description = "Twelve's document -> validated fact base pipeline (anti-hallucination by verbatim grounding)."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+]
+
+[project.optional-dependencies]
+# real Claude backend; the MockClient needs nothing
+anthropic = ["anthropic>=0.39.0"]
+
+[tool.setuptools]
+packages = ["twelve_extract"]

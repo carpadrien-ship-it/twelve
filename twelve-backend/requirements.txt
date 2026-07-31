@@ -1,0 +1,31 @@
+fastapi>=0.110
+uvicorn[standard]>=0.29
+sqlalchemy>=2.0
+pydantic>=2.0
+pydantic-settings>=2.0
+pydantic[email]>=2.0
+email-validator>=2.0
+python-multipart>=0.0.9
+python-jose[cryptography]>=3.3
+bcrypt>=4.0
+httpx>=0.27
+stripe>=9.0
+
+# the extraction core (install the sibling package)
+# pip install -e ../twelve-extract
+anthropic>=0.39.0
+
+# Postgres driver — required in prod (TWELVE_DATABASE_URL=postgresql+psycopg://...).
+# Harmless locally (SQLite is used by default).
+psycopg[binary]>=3.1
+
+# schema migrations (see migrations/ + DEPLOY.md)
+alembic>=1.13
+
+# server-side case report PDF (GET /cases/{id}/report.pdf)
+reportlab>=4.0
+
+# optional production extras
+# boto3>=1.34              # Cloudflare R2 / S3 (else uploads go to local disk)
+# pymupdf>=1.24            # real PDF page extraction (else a PDF becomes one blob)
+# celery[redis]>=5.3       # durable job queue (else FastAPI BackgroundTask)
